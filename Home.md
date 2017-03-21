@@ -1,5 +1,3 @@
-Overview
-
 A typical IoT solution would require:
 * Identifying device
 * Registering/Provisioning device
