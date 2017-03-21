@@ -30,12 +30,11 @@ Congratulations...our Thing is now part of Internet!
 
 **Note: If you are connected to Pi via SSH and if your ssh connection breaks after bringing up wwan0 interface**, check the route table (route -n) and remove the default route entry for wwan0 with metrics 0. This happened to me few times.
 
-`
-pi@raspberrypi:~ $ route -n
-Kernel IP routing table
-Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
-0.0.0.0         10.132.152.53   0.0.0.0         UG    0      0        0 wwan0
-0.0.0.0         10.2.230.1      0.0.0.0         UG    202    0        0 eth0
+`pi@raspberrypi:~ $ route -n`
+`Kernel IP routing table`
+`Destination     Gateway         Genmask         Flags Metric Ref    Use Iface`
+`0.0.0.0         10.132.152.53   0.0.0.0         UG    0      0        0 wwan0`
+`0.0.0.0         10.2.230.1      0.0.0.0         UG    202    0        0 eth0`
 0.0.0.0         10.2.247.1      0.0.0.0         UG    303    0        0 wlan0
 0.0.0.0         10.132.152.53   0.0.0.0         UG    305    0        0 wwan0
 10.2.230.0      0.0.0.0         255.255.255.0   U     202    0        0 eth0
