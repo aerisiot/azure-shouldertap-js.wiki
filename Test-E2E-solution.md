@@ -70,3 +70,8 @@ $> node service.js
     [2017/03/19 19:25:48.241] [LOG]   Not sending shouldertap as device is in session
     bash-3.2$
 
+
+
+***
+
+[>>>Conclusion](https://github.com/aerisiot/azure-shouldertap-js/wiki/Conclusion)
