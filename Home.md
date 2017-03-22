@@ -1,3 +1,10 @@
+# What Problem We Are Solving
+
+
+
+# How We Are Solving It
+
+
 A typical IoT solution would require:
 * Identifying device
 * Registering/Provisioning device
