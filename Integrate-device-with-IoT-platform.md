@@ -107,3 +107,9 @@ Now that we know the topics lets subscribe and publish something. Following snip
 The code in amp-device-sdk.js was written like a sdk that can be used by applications without worrying about the details. The code in app.js is the code that uses amp-device-sdk.js to create the real application that would respond to get temperature command. 
 
 We cannot test the application completely as we need to create service to send messages to device. I could not figure out how to send messages to device from IoT Hub user interface. So lets work on creating that service in the next section.
+
+
+
+***
+
+[Integrate service with IoT platform](https://github.com/aerisiot/azure-shouldertap-js/wiki/Integrate-service-with-IoT-platform)
