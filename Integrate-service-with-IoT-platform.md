@@ -141,4 +141,4 @@ I will be honest that network status of a device from Aeris AerPort system may n
 
 ***
 
-[Test E2E solution](https://github.com/aerisiot/azure-shouldertap-js/wiki/Test-E2E-solution)
+[>>>Test E2E solution](https://github.com/aerisiot/azure-shouldertap-js/wiki/Test-E2E-solution)
