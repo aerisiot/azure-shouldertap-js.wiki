@@ -27,4 +27,6 @@ $> command -v nvm
 $> nvm install node
 
 
+***
+
 [>>>Provision connectivity](https://github.com/aerisiot/azure-shouldertap-js/wiki/Provision-connectivity)
