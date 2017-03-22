@@ -12,4 +12,7 @@ Before we begin lets also identify the solution that we will create to make this
 
 Now that we have the problem statement, lets get going and build the solution.
 
+
+***
+
 [>>>Setup device](https://github.com/aerisiot/azure-shouldertap-js/wiki/Setup-device)
