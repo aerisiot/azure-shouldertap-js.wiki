@@ -34,3 +34,5 @@ Main Components
 * Huawei E372 Modem
 * Aeris NEO 2G/3G SIM card
 * Azure cloud services account
+
+![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/PiWithModem.jpeg)
