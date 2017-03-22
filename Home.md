@@ -21,7 +21,7 @@ A common design pattern in IoT solutions is "shoulder tap", which primarily invo
     * It is important to include checksum that can be used by device to verify the integrity of the payload.
 * To save battery life the device must not act on every SMS. Rather it should intelligently decide when to backoff and for how long. Some of this behavior can be altered by commands from service.
 
-In this project we will demonstrate how to send shoulder tap SMS using AerFrame service provided by Aeris and how to process it on the device side to control the data session. For simplicity the project assume that cellular is the only connectivity available. The solution can be easily extended to control other interfaces like Wifi or Bluetooth.
+In this project we will demonstrate how to send shoulder tap SMS using AerFrame service provided by Aeris and how to process it on the device side to control the data session. In addition, the project demonstrates how to use AerPort APIs to fetch current network status to find if device is in packet session and make intelligent decisions in the cloud. For simplicity the project assume that cellular is the only connectivity available. The solution can be easily extended to control other interfaces like Wifi or Bluetooth.
 
 The project uses Azure IoT Hub to demonstrate E2E solution, and include both server side and client side code for reference.
 
