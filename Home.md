@@ -38,4 +38,4 @@ Main Components
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/PiWithModem.jpeg)
 
 
-[Introduction](https://github.com/aerisiot/azure-shouldertap-js/wiki/Introduction)
+[>>>Introduction](https://github.com/aerisiot/azure-shouldertap-js/wiki/Introduction)
