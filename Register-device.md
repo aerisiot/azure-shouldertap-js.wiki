@@ -25,3 +25,8 @@ Capture the Connection string - primary key. We will be using this to connect to
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/ViewDevice.png)
 
+
+
+***
+
+[>>>Connect device](https://github.com/aerisiot/azure-shouldertap-js/wiki/Connect-device)
