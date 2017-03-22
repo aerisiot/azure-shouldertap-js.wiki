@@ -26,4 +26,11 @@ In this project we will demonstrate how to send shoulder tap SMS using AerFrame 
 The project uses Azure IoT Hub to demonstrate E2E solution, and include both server side and client side code for reference.
 
 
+# What We Need For This Project
 
+Main Components
+
+* Raspberry Pi 3 Model B
+* Huawei E372 Modem
+* Aeris NEO 2G/3G SIM card
+* Azure cloud services account
