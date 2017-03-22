@@ -112,4 +112,4 @@ We cannot test the application completely as we need to create service to send m
 
 ***
 
-[Integrate service with IoT platform](https://github.com/aerisiot/azure-shouldertap-js/wiki/Integrate-service-with-IoT-platform)
+[>>>Integrate service with IoT platform](https://github.com/aerisiot/azure-shouldertap-js/wiki/Integrate-service-with-IoT-platform)
