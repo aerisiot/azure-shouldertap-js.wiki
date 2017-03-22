@@ -14,3 +14,7 @@ You can now move over to neo portal to provision the device. Once the device is 
 
 
 
+
+***
+
+[Register device](https://github.com/aerisiot/azure-shouldertap-js/wiki/Register-device)
