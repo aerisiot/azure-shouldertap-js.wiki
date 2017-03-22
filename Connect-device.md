@@ -49,3 +49,8 @@ If this is consistent problem for you then you can consider adding the command t
     iface wwan0 inet dhcp
         pre-up echo -ne 'AT^NDISDUP=1,1,"aer.aerisapn.net"'>/dev/ttyUSB0
         post-up route del default wwan0
+
+
+***
+
+[>>>Integrate device with IoT platform](https://github.com/aerisiot/azure-shouldertap-js/wiki/Integrate-device-with-IoT-platform)
