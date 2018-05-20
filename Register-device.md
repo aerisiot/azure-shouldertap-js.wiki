@@ -7,7 +7,7 @@ Register for an account on Azure. You can get a free Azure account to start with
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/CreateIoTHub.png)
 
-# Create Shared access policies for device and service
+# Create Shared Access Policies
 
 The shared access keys associated with these policies are used to sign tokens that are eventually used to authenticate against the IoT Hub from device and service. Capture the primary key and connection string as it will be used later.
 
