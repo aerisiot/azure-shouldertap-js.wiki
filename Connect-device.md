@@ -1,12 +1,12 @@
-Now that the device and connectivity is ready, lets marry them. To do that you will need a modem. I used unlocked Hwawei E372 Modem (http://www.4gltemall.com/3g-42mbps-usb-modem-huawei-e372.html). The SIM will go into the modem and modem will be connected to IoT device. Following picture illustrate this.
+Now that the device and connectivity is ready, lets marry them. To do that you will need a modem. I used an unlocked Hwawei E372 Modem (http://www.4gltemall.com/3g-42mbps-usb-modem-huawei-e372.html). The SIM goes into the modem and the modem goes into the IoT device. The following picture illustrates this.
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/PiWithModem.jpeg)
 
-Once we plugin the device we can check the connectivity status on neo portal. Following screenshot illustrates this.
+Once we plug in the device we can check the connectivity status on the neo portal. The following screenshot illustrates this. Notice that cellular registration is indicated as complete but packet data connection is not.
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/DeviceDiags.png)
 
-To have the device connect to Azure IoT Hub we need to start the data connection on the IoT device. Following section shows the steps:
+To have the device connect to the Azure IoT Hub we need to start the data connection on the IoT device. The following section shows the steps:
 
 ## Check wwan0 interface (ifconfig)
 
@@ -18,17 +18,17 @@ To have the device connect to Azure IoT Hub we need to start the data connection
 
 ## Bring up interface. 
 
-Test ping (Remember to disable other networks to make sure you are testing the cellular interface)
+Test via ping. Remember to disable other networks to make sure you are testing the cellular interface or use 'ping -I wwan0 x.x.x.x' in order to have ping use the modem interface.
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/IfupWwan0.png)
 
 ## Check wwan0 interface (ifconfig). 
 
-Congratulations...our Thing is now part of Internet!
+Congratulations...our Thing is now part of the Internet!
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/FinalIfconfig.png)
 
-**Note: If you are connected to Pi via SSH and if your ssh connection breaks after bringing up wwan0 interface**, check the route table (route -n) and remove the default route entry for wwan0 with metrics 0. This happened to me few times.
+**Note: If you are connected to Pi via SSH and if your ssh connection breaks after bringing up wwan0 interface**, check the route table (route -n) and remove the default route entry for wwan0 with metrics 0. This happened to me a few times.
 
     pi@raspberrypi:~ $ route -n
     Kernel IP routing table
@@ -42,7 +42,7 @@ Congratulations...our Thing is now part of Internet!
     10.132.152.52   0.0.0.0         255.255.255.252 U     305    0        0 wwan0
 
 
-If this is consistent problem for you then you can consider adding the command to delete the route in your wwan0 interface config like below. However, remember that if wwan0 is the only interface then this will have its side effects.
+If this is a consistent problem for you then you can consider adding the command to delete the route in your wwan0 interface config like below. However, remember that if wwan0 is the only interface then this will have its side effects.
 
 
     pi@raspberrypi:~ $ cat /etc/network/interfaces.d/wwan0_bak
