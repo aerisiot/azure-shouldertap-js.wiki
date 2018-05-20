@@ -2,27 +2,33 @@ Now that the device and connectivity is ready, lets marry them. To do that you w
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/PiWithModem.jpeg)
 
-Once we plug in the device we can check the connectivity status on the neo portal. The following screenshot illustrates this. Notice that cellular registration is indicated as complete but packet data connection is not.
+Once we plug in the device we can check the connectivity status on the neo portal. The following screenshot illustrates this. Notice that cellular registration is indicated as green but packet data session is not. Please note the APN indicated on the far left. You will need this APN while establishing the data session.
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/DeviceDiags.png)
 
 To have the device connect to the Azure IoT Hub we need to start the data connection on the IoT device. The following section shows the steps:
 
-## Check wwan0 interface (ifconfig)
+## Verify wwan0 interface present
+
+Use 'ifconfig -a' to show network interfaces and verify the presence of the wwan0 interface.
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/InitialIfConfig.png)
 
 ## Configure wwan0 interface
 
+Modify the wwan0 interface configuration as indicated. Use the APN you noted above in case it is different from this example.
+
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/Wwan0Config.png)
 
-## Bring up interface. 
+## Bring up the interface 
 
-Test via ping. Remember to disable other networks to make sure you are testing the cellular interface or use 'ping -I wwan0 x.x.x.x' in order to have ping use the modem interface.
+Use the 'ifup' command below. Test via ping. Remember to disable other networks to make sure you are testing the cellular interface or use 'ping -I wwan0 x.x.x.x' in order to have ping use the modem interface.
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/IfupWwan0.png)
 
-## Check wwan0 interface (ifconfig). 
+## Verify wwan0 interface IP 
+
+Use the 'ifconfig -a' command again to verify the connection and IP address.
 
 Congratulations...our Thing is now part of the Internet!
 
