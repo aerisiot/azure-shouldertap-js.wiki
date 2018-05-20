@@ -1,20 +1,20 @@
-Now we have the connectivity, lets connect IoT device to Azure IoT Hub. IoT Hub support multiple protocols (MQTT, AMQP, HTTP) that device can use to connect to IoT Hub. We will use MQTT because not just that it is ideal for IoT device but also because it is hot now a days. Good to learn a new skill..Right? There are 2 ways to connect to IoT hub:
+Now that we have connectivity, let's connect the IoT device to the Azure IoT Hub. The IoT Hub supports multiple protocols (MQTT, AMQP, HTTP) that the device can use to communicate with the IoT Hub. We will use MQTT because it is ideal for many IoT devices and also because it is hot these days. Good to learn a new skill..Right? There are 2 ways to connect to the IoT hub:
 
-1. **Using Azure IoT Hub SDK** - Azure provide high level SDKs for different languages. https://github.com/Azure/azure-iot-sdks
-1. **Use off the shelf MQTT client to connect to Azure IoT Hub** - This avoids lockin and allows you to switch to other IoT clouds like AerCloud, Google IoT or AWS IoT. We will go with this option as it is difficult too.
+1. **Using Azure IoT Hub SDK** - Azure provides high-level SDKs for several languages. https://github.com/Azure/azure-iot-sdks
+1. **Using an off-the-shelf MQTT client to connect to Azure IoT Hub** - This avoids lock-in and allows you to switch to other IoT clouds like AerCloud, Google IoT or AWS IoT. We will go with this option as it is more challenging also.
 
-We will use mqtt.js (https://github.com/mqttjs/MQTT.js). You need following details to connect to IoT Hub.
+We will use mqtt.js (https://github.com/mqttjs/MQTT.js). You need the following details to connect to the IoT Hub.
 * **clientId** - This is used by IoT Hub to identify the device
-* **username** - Id issued by IoT Hub that should be used to connect to MQTT (This is the connection string we captured in register device / view device section)
-* **password** - Token to be passed to authenticate user against MQTT. To generate the token we need following:
+* **username** - An ID issued by IoT Hub that should be used to connect to MQTT (This is the connection string we captured in the register device / view device section)
+* **password** - Token to be passed to authenticate the user against MQTT. To generate the token we need the following:
     * **resourceUri** - Identifies the device within IoT Hub
-    * **signingKey** - Shared secret issued by IoT Hub that should be used to sign the token (This the primary key we captured in register device / shared access policy section)
+    * **signingKey** - Shared secret issued by IoT Hub that should be used to sign the token (This is the primary key we captured in the register device / shared access policy section)
     * **policyName** - Policy corresponding to shared secret key (We will use device policy for this)
 
-If you want to quickly test connection to IoT Hub before writing code you may refer to following link that shows how to use MQTTBox to connect to IoT Hub.
+If you want to quickly test the connection to IoT Hub before writing any code you may refer to the following link that shows how to use MQTTBox to connect to the IoT Hub.
 https://blog.spectologic.com/2016/12/08/direct-methods-and-mqtt-box-in-action/
 
-Following snippet from amp-device-sdk.js shows how to connect to IoT Hub via MQTT:
+The following snippet from amp-device-sdk.js shows how to connect to IoT Hub via MQTT:
 
     // Function to generate Token available from IoT Hub documentation
     var generateSasToken = function(resourceUri, signingKey, policyName, expiresInMins) {
@@ -30,7 +30,7 @@ Following snippet from amp-device-sdk.js shows how to connect to IoT Hub via MQT
         hmac.update(toSign);
         var base64UriEncoded = encodeURIComponent(hmac.digest('base64'));
      
-        // Construct autorization string
+        // Construct authorization string
         var token = "SharedAccessSignature sr=" + resourceUri + "&sig="
         + base64UriEncoded + "&se=" + expires;
         if (policyName) token += "&skn="+policyName;
@@ -62,19 +62,19 @@ Following snippet from amp-device-sdk.js shows how to connect to IoT Hub via MQT
       console.log("Error from mqtt client", error);
     });
 
-MQTT is pub/sub protocol. Now that we are connected, we now need to figure out the topics to publish/subscribe. IoT Hub impose certain topic patterns to send messages from device to cloud and vice-versa. Following should help:
+MQTT is a pub/sub protocol. Now that we are connected, we need to figure out the topics to publish/subscribe. IoT Hub imposes certain topic patterns to send messages from device to cloud and vice-versa. The following should help understand the patterns:
 
 * Device to Cloud
     * **Topic Pattern**: "devices/<device-id>/messages/events/<property>"
     * **Purpose**: To send messages/events from device to cloud
-    * **Note**: <property> can be any string that can be used to classify messages on the cloud.	
+    * **Note**: <property> can be any string that can be used to classify messages on the cloud	
 * Cloud to Device
     * **Topic Pattern**: "devices/<device-id>/messages/devicebound/#"
     * **Purpose**: To send messages from cloud to device	
-    * **Note**: "#" is wildcard that devices use to subscribe to all messages from cloud. Devices may subscribe to specific topics for eg "devices/<device-id>/messages/devicebound/commands"
+    * **Note**: "#" is wildcard that devices use to subscribe to all messages from cloud. Devices may subscribe to specific topics. For example: "devices/<device-id>/messages/devicebound/commands"
 
 
-Now that we know the topics lets subscribe and publish something. Following snippet from amp-device-sdk.js shows how the device subscribe to messages and as soon as it gets the message it publishes ack.
+Now that we know the topics, let's subscribe and publish something. The following snippet from amp-device-sdk.js shows how the device subscribes to messages and as soon as it gets the message it publishes an ACK.
 
     var topics: {
       "c2d": "devices/" + device.deviceId + "/messages/devicebound/#",
@@ -104,9 +104,9 @@ Now that we know the topics lets subscribe and publish something. Following snip
       });
     });
 
-The code in amp-device-sdk.js was written like a sdk that can be used by applications without worrying about the details. The code in app.js is the code that uses amp-device-sdk.js to create the real application that would respond to get temperature command. 
+The code in amp-device-sdk.js was written like an SDK that can be used by applications without worrying about the details. The code in app.js is the code that uses amp-device-sdk.js to create the real application that would respond to get the temperature command. 
 
-We cannot test the application completely as we need to create service to send messages to device. I could not figure out how to send messages to device from IoT Hub user interface. So lets work on creating that service in the next section.
+We cannot test the application completely yet as we need to create a service to send messages to device. I could not figure out how to send messages to the device from the IoT Hub user interface, so let's work on creating that service in the next section.
 
 
 
