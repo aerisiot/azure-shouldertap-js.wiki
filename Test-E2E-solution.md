@@ -1,10 +1,10 @@
-Now that our E2E solution is complete, lets see how it looks overall.
+Now that our E2E solution is complete, let's see how it looks overall.
 
 ![](https://github.com/aerisiot/azure-shouldertap-js/blob/master/images/E2E-Solution%20Copy.png)
 
 ## Running the software on device
 
-Running the software on Pi is easy as we have already done all the tools setup. Just fetch the code (with use git to clone from github or scp to Pi) and run
+Running the software on the Pi is easy since we have already done all the tools setup. Just fetch the code (use git to clone from github or scp to Pi) and run
 
 $> cd amp-device-sdk-js
 
@@ -44,7 +44,7 @@ $> node app.js
 
 
 ## Running the software in cloud
-Running the software in cloud is also easy. All you need is to start a VM, install NVM and NodeJS similar to what we did on Pi, and start the app. The app today sends one get temperature message every 30 seconds. The message format in either direction is JSON.
+Running the software in the cloud is also easy. All you need is to start a VM, install NVM and NodeJS similar to what we did on the Pi, and start the app. The app today sends one get temperature message every 30 seconds. The message format in either direction is JSON.
 
 $> cd amp-service-js
 
